@@ -1,7 +1,10 @@
 {
   "project_name": "lords-mobile-project",
+  "enabled": true,
   "tasks": [
-    "check_status",
-    "sync_notes"
+    "check_shield_timer",
+    "collect_resources",
+    "check_research_and_construction",
+    "check_alliance_help"
   ]
 }
