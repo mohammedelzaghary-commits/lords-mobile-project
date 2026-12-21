@@ -1,24 +1,26 @@
-name: Run Python Script
+
+name: Lords Mobile Automation
 
 on:
   workflow_dispatch:
   schedule:
     - cron: "0 */6 * * *"
 
+permissions:
+  contents: write
+
 jobs:
-  run-script:
+  run:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Python
+      - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Run main.py
+      - name: Run Python project
         run: python main.py
-
-      - name: Show activity log
-        run: cat activity.log
