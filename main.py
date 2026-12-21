@@ -1,7 +1,6 @@
-print("Lords Mobile Project")
-print("Cloud project initialized")
 import json
 from datetime import datetime
+from pathlib import Path
 
 
 def load_config(path: str = "config.json") -> dict:
@@ -12,17 +11,32 @@ def load_config(path: str = "config.json") -> dict:
         return {"project_name": "lords-mobile-project", "tasks": []}
 
 
-def log_event(message: str) -> None:
+def log_event(message: str, log_file: str = "activity.log") -> None:
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    print(f"[{timestamp}] {message}")
+    line = f"[{timestamp}] {message}"
+    print(line)
+    with open(log_file, "a", encoding="utf-8") as f:
+        f.write(line + "\n")
 
 
 def main() -> None:
     config = load_config()
-    log_event(f"Starting project: {config.get('project_name')}")
-    for task in config.get("tasks", []):
-        log_event(f"Queued task: {task}")
+    project_name = config.get("project_name", "lords-mobile-project")
+    log_event(f"Starting project: {project_name}")
+
+    tasks = config.get("tasks", [])
+    if not tasks:
+        log_event("No tasks found in config.")
+    else:
+        for task in tasks:
+            log_event(f"Processed task: {task}")
+
+    Path("last_run.txt").write_text(
+        f"Last run completed at {datetime.now().isoformat()}\n",
+        encoding="utf-8",
+    )
 
 
 if __name__ == "__main__":
     main()
+
