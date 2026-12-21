@@ -1,0 +1,7 @@
+{
+  "project_name": "lords-mobile-project",
+  "tasks": [
+    "check_status",
+    "sync_notes"
+  ]
+}
